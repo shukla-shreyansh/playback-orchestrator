@@ -1,0 +1,468 @@
+/* ValidationDashboard.css */
+
+.validation-dashboard {
+  padding: 20px;
+  background: #f8fafc;
+  min-height: 100vh;
+}
+
+.dashboard-header {
+  margin-bottom: 30px;
+}
+
+.dashboard-header h1 {
+  color: #1e293b;
+  font-size: 2rem;
+  font-weight: 700;
+  margin: 0 0 8px 0;
+}
+
+.dashboard-header p {
+  color: #64748b;
+  font-size: 1rem;
+  margin: 0;
+}
+
+.dashboard-controls {
+  background: white;
+  border-radius: 12px;
+  padding: 20px;
+  margin-bottom: 30px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+.validation-controls {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.content-input {
+  flex: 1;
+  min-width: 300px;
+  padding: 12px 16px;
+  border: 2px solid #e2e8f0;
+  border-radius: 8px;
+  font-size: 14px;
+  transition: border-color 0.2s;
+}
+
+.content-input:focus {
+  outline: none;
+  border-color: #3b82f6;
+}
+
+.validate-btn, .test-btn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 20px;
+  border: none;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.validate-btn.primary {
+  background: #3b82f6;
+  color: white;
+}
+
+.validate-btn.primary:hover:not(:disabled) {
+  background: #2563eb;
+}
+
+.validate-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.test-btn.secondary {
+  background: #f1f5f9;
+  color: #475569;
+  border: 1px solid #e2e8f0;
+}
+
+.test-btn.secondary:hover {
+  background: #e2e8f0;
+}
+
+.spinning {
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+  gap: 24px;
+}
+
+.dashboard-card {
+  background: white;
+  border-radius: 12px;
+  padding: 24px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  border: 1px solid #f1f5f9;
+}
+
+.dashboard-card h3 {
+  color: #1e293b;
+  font-size: 1.25rem;
+  font-weight: 600;
+  margin: 0 0 20px 0;
+}
+
+/* Alert Statistics */
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  gap: 16px;
+}
+
+.stat-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 16px;
+  background: #f8fafc;
+  border-radius: 8px;
+}
+
+.stat-label {
+  font-size: 12px;
+  color: #64748b;
+  text-transform: uppercase;
+  font-weight: 500;
+  margin-bottom: 4px;
+}
+
+.stat-value {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #1e293b;
+}
+
+.stat-value.low { color: #059669; }
+.stat-value.medium { color: #d97706; }
+.stat-value.high { color: #dc2626; }
+.stat-value.critical { color: #991b1b; }
+
+/* Validation Results */
+.validation-results {
+  grid-column: span 2;
+}
+
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 20px;
+  text-align: center;
+  color: #64748b;
+}
+
+.empty-state svg {
+  color: #cbd5e1;
+  margin-bottom: 16px;
+}
+
+.empty-state p {
+  margin: 8px 0;
+  font-size: 16px;
+}
+
+.sub-text {
+  font-size: 14px !important;
+  color: #94a3b8 !important;
+}
+
+.results-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.validation-result {
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  padding: 16px;
+  background: #fafafa;
+}
+
+.result-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.result-header h4 {
+  margin: 0;
+  color: #1e293b;
+  font-size: 16px;
+}
+
+.overall-status {
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 500;
+  text-transform: uppercase;
+}
+
+.overall-status.passed { background: #dcfce7; color: #166534; }
+.overall-status.warning { background: #fef3c7; color: #92400e; }
+.overall-status.failed { background: #fecaca; color: #991b1b; }
+.overall-status.error { background: #fecaca; color: #991b1b; }
+
+.result-summary {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.summary-stats {
+  display: flex;
+  gap: 16px;
+}
+
+.summary-stats .stat {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 14px;
+  color: #64748b;
+}
+
+.summary-stats .success { color: #059669; }
+.summary-stats .warning { color: #d97706; }
+.summary-stats .error { color: #dc2626; }
+
+.timestamp {
+  font-size: 12px;
+  color: #94a3b8;
+}
+
+.validation-checks {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.validation-check {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px;
+  background: white;
+  border-radius: 6px;
+  font-size: 14px;
+}
+
+.status-icon.success { color: #059669; }
+.status-icon.warning { color: #d97706; }
+.status-icon.error { color: #dc2626; }
+.status-icon.pending { color: #64748b; }
+
+.check-message {
+  flex: 1;
+  color: #374151;
+}
+
+.check-type {
+  font-size: 12px;
+  color: #94a3b8;
+  background: #f1f5f9;
+  padding: 2px 8px;
+  border-radius: 12px;
+}
+
+.more-checks {
+  text-align: center;
+  color: #64748b;
+  font-size: 12px;
+  padding: 8px;
+  background: #f8fafc;
+  border-radius: 6px;
+}
+
+/* Alert History */
+.alerts-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-height: 400px;
+  overflow-y: auto;
+}
+
+.alert-item {
+  border-left: 4px solid #e2e8f0;
+  padding: 12px;
+  background: #fafafa;
+  border-radius: 0 8px 8px 0;
+}
+
+.alert-item.low { border-left-color: #059669; }
+.alert-item.medium { border-left-color: #d97706; }
+.alert-item.high { border-left-color: #dc2626; }
+.alert-item.critical { border-left-color: #991b1b; }
+
+.alert-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.severity-icon.low { color: #059669; }
+.severity-icon.medium { color: #d97706; }
+.severity-icon.high { color: #dc2626; }
+.severity-icon.critical { color: #991b1b; }
+
+.alert-title {
+  flex: 1;
+  font-weight: 500;
+  color: #1e293b;
+}
+
+.alert-time {
+  font-size: 12px;
+  color: #94a3b8;
+}
+
+.alert-message {
+  color: #374151;
+  margin-bottom: 8px;
+  font-size: 14px;
+}
+
+.alert-content {
+  font-size: 12px;
+  color: #64748b;
+  margin-bottom: 8px;
+}
+
+.alert-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.alert-type {
+  font-size: 12px;
+  color: #64748b;
+  text-transform: capitalize;
+}
+
+.alert-severity {
+  font-size: 10px;
+  font-weight: 600;
+  padding: 2px 6px;
+  border-radius: 10px;
+}
+
+.alert-severity.low { background: #dcfce7; color: #166534; }
+.alert-severity.medium { background: #fef3c7; color: #92400e; }
+.alert-severity.high { background: #fecaca; color: #991b1b; }
+.alert-severity.critical { background: #fecaca; color: #7f1d1d; }
+
+/* System Health */
+.health-metrics {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.health-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+  background: #f8fafc;
+  border-radius: 8px;
+}
+
+.health-icon {
+  color: #3b82f6;
+}
+
+.health-info {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.health-label {
+  font-size: 14px;
+  color: #374151;
+  font-weight: 500;
+}
+
+.health-status {
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.health-status.online {
+  color: #059669;
+}
+
+.health-status.offline {
+  color: #dc2626;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .validation-dashboard {
+    padding: 16px;
+  }
+  
+  .dashboard-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .validation-results {
+    grid-column: span 1;
+  }
+  
+  .validation-controls {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  
+  .content-input {
+    min-width: auto;
+  }
+  
+  .stats-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 480px) {
+  .dashboard-card {
+    padding: 16px;
+  }
+  
+  .result-summary {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+  
+  .summary-stats {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+}
